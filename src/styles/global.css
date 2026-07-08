@@ -1,0 +1,256 @@
+/* ====================================================
+   XLocal — Global Styles
+   Paleta e layout fiéis ao X (tema "Lights out" / preto puro)
+   ==================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ---- Cores base do X ---- */
+  --bg-void:       #000000;  /* fundo da página */
+  --bg-base:       #000000;  /* app inteiro = preto puro */
+  --bg-raised:     #16181c;  /* superfícies elevadas */
+  --bg-card:       #16181c;  /* cards da sidebar direita */
+  --bg-hover:      #181818;  /* hover de nav/post */
+  --bg-input:      #202327;  /* input de busca */
+  --border:        #2f3336;  /* bordas / divisores do X */
+  --border-subtle: #2f3336;  /* divisores entre posts */
+
+  /* ---- Acento (azul do X) ---- */
+  --accent:        #1d9bf0;
+  --accent-hover:  #1a8cd8;
+  --accent-glow:   rgba(29,155,240,0.10);
+
+  /* ---- Engajamento ---- */
+  --reply:         #1d9bf0;
+  --retweet:       #00ba7c;
+  --like:          #f91880;
+  --green:         #00ba7c;
+  --red:           #f4212e;
+  --gold:          #ffd700;
+  --viral-color:   #ff7a00;
+
+  /* ---- Texto ---- */
+  --text-primary:  #e7e9ea;
+  --text-secondary:#71767b;
+  --text-muted:    #565a5e;
+
+  --font-body:     'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:     'Space Mono', monospace;
+  --radius:        16px;
+  --radius-sm:     8px;
+  --radius-xs:     4px;
+  --transition:    0.15s ease;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f3336;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3e4144;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font-body); }
+
+/* ---- Botões ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), opacity var(--transition);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-white {
+  background: #eff3f4;
+  color: #0f1419;
+}
+.btn-white:hover {
+  background: #d7dbdc;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover {
+  background: rgba(239,243,244,0.1);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+}
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* ---- Inputs ---- */
+input, textarea {
+  font-family: var(--font-body);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition);
+}
+input:focus, textarea:focus {
+  border-color: var(--accent);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ====================================================
+   LAYOUT — Grid de 3 colunas centralizado (estilo X)
+   ==================================================== */
+.app {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+/* Coluna esquerda (nav) */
+.col-left {
+  width: 275px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.col-left-inner {
+  width: 259px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px 12px;
+}
+
+/* Coluna central (feed) */
+.col-center {
+  width: 600px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+/* Coluna direita (sidebar) */
+.col-right {
+  width: 350px;
+  flex-shrink: 0;
+  padding: 0 0 0 32px;
+}
+.col-right-inner {
+  width: 350px;
+  position: sticky;
+  top: 0;
+  padding-bottom: 20px;
+}
+
+/* Header sticky de cada seção central */
+.section-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Hover sutil em itens clicáveis */
+.hover-row {
+  transition: background var(--transition);
+  cursor: pointer;
+}
+.hover-row:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* Sublinha ao passar o mouse (contagens de seguidores/seguindo) */
+.link-hover:hover {
+  text-decoration: underline;
+}
+
+/* ---- Responsivo ---- */
+@media (max-width: 1100px) {
+  .col-right { display: none; }
+}
+@media (max-width: 700px) {
+  .col-left { width: auto; }
+  .col-left-inner { width: 68px; padding: 0 4px; }
+  .nav-label, .postar-label, .profile-meta { display: none !important; }
+  .postar-btn { width: 50px !important; height: 50px !important; padding: 0 !important; }
+  .col-center { width: calc(100vw - 68px); }
+}
+
+/* ---- Animações ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+@keyframes viralGlow {
+  0%   { box-shadow: inset 0 0 0px var(--viral-color); }
+  50%  { box-shadow: inset 0 0 30px rgba(255,122,0,0.25); }
+  100% { box-shadow: inset 0 0 0px var(--viral-color); }
+}
+@keyframes levelUp {
+  0%   { transform: scale(0.8); opacity: 0; }
+  60%  { transform: scale(1.1); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.anim-fade    { animation: fadeIn 0.3s ease both; }
+.anim-levelup { animation: levelUp 0.5s cubic-bezier(.34,1.56,.64,1) both; }
